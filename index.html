@@ -7,63 +7,64 @@
 <meta name="description" content="Spin for an A.R.A. FLARE species or a Renn Cybernetics android.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%230d2a44'/%3E%3Cpath d='M16 16V1a15 15 0 0 1 13 7.5zM16 16l13 7.500A15 15 0 0 1 16 31zM16 16L3 23.500a15 15 0 0 1 0-15z' fill='%235fd0ff'/%3E%3C/svg%3E">
 <style>
-:root{--d:1240px;--rim:56vw;--ease:cubic-bezier(.22,.61,.36,1)}
-body{--bg:#02040a;--bg2:#0a1c45;--text:#cfe3ff;--dim:#8fa4bf;--acc:#5fd0ff;--on:#02101c;--line:rgba(150,195,255,.3);--rimc:#17325c;--font:"Segoe UI",system-ui,sans-serif}
-body.androids{--bg:#2a1d14;--bg2:#5a4333;--text:#e7dcc3;--dim:#c9b78f;--acc:#e7dcc3;--on:#2a1d14;--line:rgba(231,220,195,.4);--rimc:#1f150e;--font:"Courier New",monospace}
+:root{--ease:cubic-bezier(.22,.61,.36,1)}
+body{--bg:#141a21;--text:#e6eaee;--dim:#97a3af;--line:#36414d;--font:"Segoe UI",system-ui,sans-serif}
+body.androids{--bg:#5b4433;--text:#f0e8d6;--dim:#cdbb98;--line:#836850;--font:"Courier New",monospace}
 *{box-sizing:border-box}
-body{margin:0;min-height:100svh;overflow-x:hidden;color:var(--text);font:16px/1.55 var(--font);background:radial-gradient(circle at 20% 50%,var(--bg2),var(--bg) 65%) var(--bg)}
-button{font:inherit;color:inherit;cursor:pointer}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;min-height:100svh;overflow-x:hidden;color:var(--text);font:16px/1.55 var(--font);background:var(--bg);transition:background .4s}
+button{font:inherit;color:inherit;cursor:pointer;background:none;border:0;border-radius:3px}
 button:disabled{cursor:default}
-:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
-.stage{position:fixed;inset:0;overflow:hidden}
-.wheel{position:absolute;width:var(--d);height:var(--d);left:calc(var(--rim) - var(--d));top:calc(50% - var(--d)/2);border-radius:50%;box-shadow:0 0 0 10px var(--rimc),0 0 90px rgba(0,0,0,.6)}
-.wheel canvas{width:100%;height:100%;display:block;will-change:transform}
-.hub{position:absolute;inset:32%;display:grid;place-items:center;border-radius:50%;background:radial-gradient(circle at 36% 30%,#3d7fe0,#17408f 38%,#0a1c45 62%,#02050f 78%);box-shadow:0 0 70px 6px rgba(70,140,255,.32)}
-.androids .hub{border-radius:0;background:linear-gradient(160deg,#5a4333,#2a1d14);clip-path:polygon(50% 0,93.3% 25%,93.3% 75%,50% 100%,6.7% 75%,6.7% 25%);box-shadow:none}
-.hub .spr{width:45%}
-.ptr{position:absolute;left:calc(var(--rim) - 26px);top:calc(50% - 17px);width:58px;height:34px;background:var(--acc);clip-path:polygon(0 50%,100% 0,100% 100%);z-index:2}
-.swap{position:absolute;z-index:3;top:24px;right:6vw;display:flex;border:1px solid var(--line);background:var(--bg)}
-.swap button{border:0;background:none;padding:10px 20px}
-.swap button[aria-pressed=true]{background:var(--acc);color:var(--on);font-weight:600}
-.side{position:relative;z-index:2;margin-left:calc(var(--rim) + 70px);padding:96px 6vw 32px 0;min-height:100svh;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;max-width:1120px}
-h1{margin:0 0 8px;font-weight:300;font-size:clamp(32px,3.6vw,52px);line-height:1.1}
-.androids h1{font-weight:700}
-p{margin:0 0 14px;max-width:46ch}
+:focus-visible{outline:2px solid var(--text);outline-offset:3px}
+#cv{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}
+#cv:active{cursor:grabbing}
+.flat #cv{display:none}
+.bar{position:absolute;z-index:2;top:22px;right:5vw;display:flex;gap:22px}
+.bar button{padding:8px 0;color:var(--dim);border-bottom:2px solid transparent;border-radius:0}
+.bar button:hover:enabled{color:var(--text)}
+.bar [data-m][aria-pressed=true]{color:var(--text);border-color:var(--text)}
+#snd{margin-left:14px;min-width:5.6em;text-align:right}
+.side{position:relative;margin-left:calc(52vw + 185px);padding:84px 5vw 32px 0;min-height:100svh;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;pointer-events:none}
+.side>*{pointer-events:auto;max-width:400px}
+h1{margin:0 0 4px;font-weight:600;font-size:26px;line-height:1.25}
+p{margin:0 0 12px}
 .dim{color:var(--dim)}
-.go{border:0;background:var(--acc);color:var(--on);font-weight:700;font-size:20px;padding:13px 44px;margin:8px 0 26px}
-.go:hover:enabled{filter:brightness(1.12)}.go:active:enabled{transform:translateY(2px)}.go:disabled{opacity:.45}
-.pic{width:100%;max-width:400px;height:min(260px,30svh);margin-bottom:16px}
-img.pic{object-fit:cover;object-position:50% 25%;display:block}
-.androids .pic .spr{height:100%}
-.spr{image-rendering:pixelated}
-.tier{color:var(--c);font-weight:600}
-#out{transition:opacity .3s}.go:disabled~*,#out:has(+.go:disabled){opacity:.35}
-.in{animation:in .5s var(--ease)}
-@keyframes in{from{opacity:0;transform:translateX(-18px)}}
+a{color:inherit;text-underline-offset:3px}
+.go{background:var(--text);color:var(--bg);font-weight:600;padding:11px 34px;margin:10px 0 28px}
+.go:hover:enabled{opacity:.88}.go:active:enabled{transform:translateY(1px)}.go:disabled{opacity:.45}
+#out{width:100%;transition:opacity .3s}#out:has(+.go:disabled){opacity:.3}
+.pic{width:100%;height:min(230px,28svh);margin-bottom:16px}
+img.pic{object-fit:cover;object-position:50% 12%;display:block;border-radius:3px}
+.pic .spr{height:100%;image-rendering:pixelated}
+.in{animation:in .45s .12s var(--ease) both}
+@keyframes in{from{opacity:0;transform:translateY(10px)}}
 .eo{animation:bl 4.5s steps(1) infinite}.ec{opacity:0;animation:blc 4.5s steps(1) infinite}
 @keyframes bl{0%,94%{opacity:1}95%,98%{opacity:0}99%,100%{opacity:1}}
 @keyframes blc{0%,94%{opacity:0}95%,98%{opacity:1}99%,100%{opacity:0}}
-a{color:var(--acc)}
-.key{display:flex;flex-wrap:wrap;gap:4px 18px;margin:0;padding:0;list-style:none;font-size:14px;color:var(--dim);max-width:560px}
-.key i{display:inline-block;width:11px;height:11px;margin-right:7px;background:var(--c)}
-@media(max-width:820px){
-:root{--d:900px;--rim:calc(100vw - 44px)}
-.stage{position:absolute;height:46svh;bottom:auto}
-.swap{left:16px;right:16px;top:12px}.swap button{flex:1}
-.side{margin:46svh 0 0;padding:20px 16px 32px;min-height:0}
-.pic{max-width:none;height:220px}.go{width:100%;order:-1;margin:0 0 20px}
+.key{display:flex;flex-wrap:wrap;gap:3px 16px;margin:0;padding:0;list-style:none;font-size:13px;color:var(--dim)}
+.key i{display:inline-block;width:10px;height:10px;margin-right:6px}
+@media(min-width:641px) and (max-height:600px){
+.bar{top:8px}
+.side{margin-left:calc(46vw + 135px);padding:60px 5vw 20px 0;justify-content:flex-start}
+.go{order:-1;margin:0 0 16px}
 }
-@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+@media(max-width:640px),(max-width:1000px) and (min-height:601px){
+#cv{position:absolute;top:56px;height:44svh;bottom:auto}
+.bar{left:16px;right:16px;top:8px}#snd{margin-left:auto}
+.side{margin:calc(44svh + 56px) auto 0;padding:16px 16px 32px;min-height:0;max-width:600px}.flat .side{margin-top:60px}
+.side>*{max-width:none}
+.go{width:100%;order:-1;margin:0 0 20px;padding:13px}
+.pic{height:200px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
+<script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>
 </head>
 <body>
-<nav class="swap" aria-label="Choose a wheel">
-<button data-m="species">Species</button><button data-m="androids">Androids</button>
+<canvas id="cv" aria-hidden="true"></canvas>
+<nav class="bar" aria-label="Wheel">
+<button data-m="species">Species</button><button data-m="androids">Androids</button><button id="snd"></button>
 </nav>
-<div class="stage" aria-hidden="true">
-<div class="wheel"><canvas id="cv"></canvas><div class="hub" id="hub"></div></div>
-<div class="ptr"></div>
-</div>
 <main class="side">
 <div id="out" aria-live="polite"></div>
 <button class="go" id="go">Spin</button>
@@ -76,72 +77,6 @@ a{color:var(--acc)}
 <script src="https://gilsonthgreat.github.io/ara-flare-species/data/species-c.js"></script>
 <script src="https://gilsonthgreat.github.io/ara-flare-species/data/refs.js"></script>
 <script src="https://gilsonthgreat.github.io/ara-flare-species/data/rarity.js"></script>
-<script>
-const $=s=>document.querySelector(s),esc=s=>s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-const SITE="https://gilsonthgreat.github.io/";
-// tier: [key colour, slice fill, label]
-const TIER={Uncommon:["#6fd39a","#0d2a30","#9fe6bf"],Rare:["#5aa9ff","#174a86","#e2f0ff"],Epic:["#b58cff","#7046c4","#ffffff"],Legendary:["#ffc15a","#ffc15a","#2a1800"]};
-
-const species=(window.PARTS||[]).flatMap(d=>d[3].map(s=>({name:s[0],desc:s[2],div:d[0],ref:s[1],group:(window.RARITY||{})[s[0]]})))
-  .filter(x=>TIER[x.group]).map(x=>({...x,key:TIER[x.group][0],fill:TIER[x.group][1],ink:TIER[x.group][2]}));
-const androids=DIRECTORY.flatMap(([div,ms],ci)=>ms.map(([code,name,desc,status="active"],i)=>({name,desc,div,ci,code,status,group:div.split(" & ")[0],key:`hsl(${HUES[ci]} 38% 62%)`,fill:`hsl(${HUES[ci]} 38% ${i%2?62:69}%)`,ink:"#2a1d14"})));
-
-const WHEELS={
-  species:{items:species,rot:0,win:null,font:'"Segoe UI",system-ui,sans-serif',title:"Species wheel",
-    intro:species.length?`${species.length} species, Uncommon and above.`:"The species list did not load. Refresh to try again.",
-    show:x=>{const r=(window.REFS||{})[x.ref],u=r&&(r.m||r.t);
-      return`${u?`<img class="pic" src="${esc(u.replace(/\?.*$/,""))}" alt="${esc(x.ref)}" referrerpolicy="no-referrer" onerror="this.remove()">`:""}
-<h1>${esc(x.name)}</h1><p><span class="tier" style="--c:${x.key}">${x.group}</span> <span class="dim">${esc(x.div)}</span></p><p>${esc(x.desc)}</p><p><a href="${SITE}ara-flare-species/#species=${encodeURIComponent(x.name)}" target="_blank" rel="noopener">Read the full entry</a></p>`}},
-  androids:{items:androids,rot:0,win:null,font:'"Courier New",monospace',title:"Android wheel",
-    intro:`${androids.length} models from ${DIRECTORY.length} divisions.`,
-    show:x=>`<div class="pic">${sprite(x.ci,x.code)}</div><h1>${esc(x.name)}</h1><p><b>${x.code}</b> <span class="dim">${esc(x.div)}${x.status==="prototype"?", prototype":""}</span></p><p>${esc(x.desc)}</p><p><a href="${SITE}onrith-androids/" target="_blank" rel="noopener">Open the android registry</a></p>`}
-};
-
-const cv=$("#cv"),go=$("#go"),out=$("#out"),tabs=[...document.querySelectorAll("[data-m]")];
-const mod=(a,n)=>(a%n+n)%n;
-// pointer sits at 3 o'clock; slice i covers [i, i+1) * step clockwise from there
-const at=(rot,n)=>Math.floor(mod(-rot,360)/(360/n));
-const landing=(rot,i,n,jit)=>rot+360*6+mod(-(i+.5+jit)*360/n-rot,360);
-let mode,busy=false;
-
-function draw(){
-  const {items,font}=WHEELS[mode],S=1240,R=S/2,k=Math.min(devicePixelRatio||1,2),g=cv.getContext("2d"),a=2*Math.PI/items.length;
-  cv.width=cv.height=S*k;g.scale(k,k);g.translate(R,R);g.textAlign="right";g.textBaseline="middle";
-  items.forEach((x,i)=>{
-    g.beginPath();g.moveTo(0,0);g.arc(0,0,R,i*a,(i+1)*a);g.closePath();
-    g.fillStyle=x.fill;g.fill();g.strokeStyle="rgba(0,0,0,.45)";g.stroke();
-    g.save();g.rotate((i+.5)*a);g.fillStyle=x.ink;g.font=`600 18px ${font}`;g.fillText(x.name,R-40,0);g.restore()});
-}
-function paint(){
-  const w=WHEELS[mode];
-  out.innerHTML=w.win?`<div class="in">${w.show(w.win)}</div>`:`<h1>${w.title}</h1><p>${w.intro}${w.items.length?" Every slice has the same chance.":""}</p>`;
-  go.textContent=w.win?"Spin again":"Spin";go.disabled=!w.items.length;
-}
-function swap(m){
-  mode=m;const w=WHEELS[m];document.body.className=m;
-  tabs.forEach(b=>b.setAttribute("aria-pressed",b.dataset.m===m));
-  const seen=new Map();w.items.forEach(x=>{const s=seen.get(x.group)||{c:x.key,n:0};s.n++;seen.set(x.group,s)});
-  const order=m==="species"?Object.keys(TIER).filter(t=>seen.has(t)):[...seen.keys()];
-  $("#key").innerHTML=order.map(t=>`<li><i style="--c:${seen.get(t).c}"></i>${esc(t)} ${seen.get(t).n}</li>`).join("");
-  $("#hub").innerHTML=m==="androids"?sprite(9,"AL-10"):"";
-  cv.style.transform=`rotate(${w.rot}deg)`;draw();paint();
-  history.replaceState(null,"","#"+m);
-}
-async function spin(){
-  const w=WHEELS[mode],n=w.items.length;if(busy||!n)return;
-  busy=true;go.disabled=true;tabs.forEach(b=>b.disabled=true);go.textContent="Spinning";
-  const to=landing(w.rot,Math.floor(Math.random()*n),n,Math.random()*.8-.4),win=w.items[at(to,n)];
-  const ref=win.ref&&(window.REFS||{})[win.ref];if(ref&&ref.m){const im=new Image();im.referrerPolicy="no-referrer";im.src=ref.m.replace(/\?.*$/,"")}
-  const an=cv.animate([{transform:`rotate(${w.rot}deg)`},{transform:`rotate(${to}deg)`}],{duration:matchMedia("(prefers-reduced-motion:reduce)").matches?1:6500,easing:"cubic-bezier(.12,.7,.08,1)"});
-  await an.finished;
-  w.rot=mod(to,360);w.win=win;cv.style.transform=`rotate(${w.rot}deg)`;
-  busy=false;tabs.forEach(b=>b.disabled=false);paint();
-}
-// self-check: every slice must land under the pointer from any start angle
-for(const n of [species.length,androids.length])for(let i=0;i<n;i++)for(const j of [-.4,0,.4])console.assert(at(landing(i*37.3,i,n,j),n)===i,"wheel landing is off",n,i,j);
-
-go.onclick=spin;tabs.forEach(b=>b.onclick=()=>swap(b.dataset.m));
-swap(location.hash==="#androids"?"androids":"species");
-</script>
+<script type="module" src="app.js"></script>
 </body>
 </html>
