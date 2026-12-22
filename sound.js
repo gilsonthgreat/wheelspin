@@ -2,13 +2,15 @@
 const NAMES=["tick1","tick2","tick3","start","stop","win"],buf={};
 let ac,on=true;
 try{on=localStorage.getItem("wheel-sound")!=="0"}catch{}
-const files=NAMES.map(n=>fetch(`sounds/${n}.wav`).then(r=>r.ok?r.arrayBuffer():null).catch(()=>null));
+// decode up front so the very first spin has its sounds ready
+const dec=new OfflineAudioContext(1,1,44100);
+NAMES.forEach(n=>fetch(`sounds/${n}.wav`).then(r=>r.arrayBuffer()).then(b=>dec.decodeAudioData(b)).then(b=>buf[n]=b).catch(e=>console.warn("sound missing:",n,e)));
 
 export const isOn=()=>on;
 export function toggle(){on=!on;try{localStorage.setItem("wheel-sound",on?"1":"0")}catch{}return on}
 // browsers only allow audio after a click or key press, so this runs from one
 export function unlock(){
-  if(!ac){ac=new AudioContext({latencyHint:"interactive"});NAMES.forEach(async(n,i)=>{const b=await files[i];if(b)buf[n]=await ac.decodeAudioData(b)})}
+  ac??=new AudioContext({latencyHint:"interactive"});
   if(ac.state==="suspended")ac.resume();
 }
 export function play(name,vol=1,rate=1,delay=0){
